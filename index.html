@@ -60,9 +60,10 @@ body.locked>:not(#gate){display:none!important}
 #g-go{width:100%;background:var(--soup);color:#2a100c;min-height:48px;margin-top:4px}#g-go:disabled{opacity:.7}
 .g-link{display:block;margin:12px 0 0;padding:8px 0;background:none;color:#fff;text-decoration:underline;font-weight:500}#g-msg{min-height:1.6em;margin-top:8px;font-weight:700}
 #gate :focus-visible,#m-bar :focus-visible{outline:3px solid var(--soup);outline-offset:3px}
-#m-bar{background:var(--soft);border-bottom:1px solid var(--line)}#m-bar[hidden]{display:none}#m-bar .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:6px}#m-who{margin-inline-end:auto;font-weight:700;overflow-wrap:anywhere}#m-bar button{min-height:40px;padding:4px 14px;font-size:14px;background:var(--bg)}
-#m-dlg{width:min(560px,calc(100vw - 24px));max-height:88svh;border:0;border-radius:10px;padding:22px;background:var(--bg);color:var(--ink)}#m-dlg::backdrop{background:#0009}
+#m-bar{background:var(--soft);border-bottom:1px solid var(--line)}#m-bar[hidden]{display:none}#m-bar .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:6px}#m-bar #m-who{margin-inline-end:auto;font-weight:700;overflow-wrap:anywhere;text-align:start}#m-bar button{min-height:40px;padding:4px 14px;font-size:14px;background:var(--bg)}
+#m-dlg,#p-dlg{width:min(560px,calc(100vw - 24px));max-height:88svh;border:0;border-radius:10px;padding:22px;background:var(--bg);color:var(--ink)}#m-dlg::backdrop,#p-dlg::backdrop{background:#0009}
 #m-list{list-style:none;padding:0;margin:0}#m-list li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}#m-list li>div{margin-inline-end:auto;overflow-wrap:anywhere}
+#p-dlg form{display:grid;gap:8px;margin-bottom:20px}#p-dlg form button{justify-self:start;margin-top:4px}#p-dlg input{width:100%;min-height:44px}#p-msg{min-height:1.6em;font-weight:700}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body class="locked">
@@ -75,8 +76,14 @@ body.locked>:not(#gate){display:none!important}
 <button id="g-go">登录 Log in</button><button type="button" id="g-swap" class="g-link">第一次来？注册 Register</button></form>
 <div id="g-wait"><p id="g-wait-t">正在打开 Opening…</p><button type="button" id="g-out" class="g-link">登出 Log out</button></div>
 <div id="g-msg" role="alert"></div></div></div>
-<div id="m-bar" hidden><div class="in"><span id="m-who"></span><button id="m-adm" class="q" hidden>成员 Members</button><button id="m-out" class="q">登出 Log out</button></div></div>
+<div id="m-bar" hidden><div class="in"><button id="m-who" class="q" aria-haspopup="dialog"></button><button id="m-adm" class="q" hidden>成员 Members</button><button id="m-out" class="q">登出 Log out</button></div></div>
 <dialog id="m-dlg" aria-labelledby="m-h"><h2 id="m-h">成员 Members</h2><p class="note">批准前，先确认号码是他本人。Check the number belongs to the person before approving.</p><ul id="m-list"></ul><h3>更新资料 Update data</h3><label for="m-file">CSV / JSON</label><input id="m-file" type="file" accept=".csv,.json"><p id="m-msg" role="status"></p><button id="m-x" class="q">关闭 Close</button></dialog>
+
+<dialog id="p-dlg" aria-labelledby="p-h"><h2 id="p-h">我的资料 My profile</h2>
+<form id="p-nameF"><label for="p-name">名字 Name</label><input id="p-name" maxlength="40" autocomplete="name" required><button>保存名字 Save name</button></form>
+<form id="p-phoneF"><h3>换电话号码 Change phone number</h3><p class="note">现在的号码 Current: <b id="p-now"></b><br>改了以后用新号码登录，密码不变。Log in with the new number afterwards. Your password stays the same.</p>
+<label for="p-phone">新号码 New number</label><input id="p-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="012-345 6789" required><label for="p-pw">现在的密码 Current password</label><input id="p-pw" type="password" autocomplete="current-password" required><button>换号码 Change number</button></form>
+<p id="p-msg" role="status"></p><button type="button" id="p-x" class="q">关闭 Close</button></dialog>
 
 <header><div class="top"><div class="say"><button id="lang" lang="en">English</button><p class="brand"><span id="bn">地摊火锅</span><small>C180 第六分行</small></p><h1 id="head">生意与成本管理</h1><p id="lead">正在读取资料……</p></div><div class="pot" role="img" aria-label="鸳鸯火锅和配菜"></div></div></header>
 <nav><div class="in"><a href="#overview">总览</a><a href="#pos">销售分析</a><a href="#profit">利润</a><a href="#prices">菜价比较</a><a href="#order">订货</a><a href="#entry">记账</a><a href="#report">周报 / 月报</a></div></nav>
