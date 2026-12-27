@@ -2,7 +2,7 @@
 const Logic = (() => {
   const ALIAS = [
     [/bunga\s*kubis|白菜花|椰菜花|花菜/i, '白菜花'], [/broc+oli|西兰花/i, '西兰花'], [/batang\s*sup|西芹/i, '西芹'],
-    [/limau\s*nipis|酸柑|青柠/i, '酸柑'], [/api\s*hijau|青米椒/i, '青米椒'], [/api\s*merah|红米椒/i, '红米椒'],
+    [/(halia|hlaia)\s*tua|老姜/i, '老姜'], [/limau\s*nipis|酸柑|青柠/i, '酸柑'], [/api\s*hijau|青米椒/i, '青米椒'], [/api\s*merah|红米椒/i, '红米椒'],
     [/ketumb[ae]r|芫茜|芫荽|香菜/i, '芫茜'], [/lemon|柠檬/i, '柠檬'], [/sawi\s*panjang|菜心/i, '菜心'],
     [/sawi\s*jepun|小白菜/i, '小白菜'], [/yau\s*mak\s*tam|油麦胆/i, '油麦胆'], [/salad\s*bulat|玻璃生菜/i, '玻璃生菜'],
     [/terung\s*panjang|长茄子/i, '长茄子'], [/orange|橙/i, '橙']

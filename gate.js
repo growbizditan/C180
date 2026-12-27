@@ -19,6 +19,7 @@ $('g-form').onsubmit = async e => {
   if (!p) return $('g-msg').textContent = '电话号码不对，例如 012-345 6789 Check the phone number';
   if (reg && !name) return $('g-msg').textContent = '请填名字 Enter your name';
   if (reg && pw.length < 8) return $('g-msg').textContent = '密码最少 8 个字 Password needs at least 8 characters';
+  if (reg && /^\+?[\d\s-]+$/.test(pw) && phoneOf(pw) === p) return $('g-msg').textContent = '不要用电话号码当密码，别人很容易猜到 Do not use your phone number as the password';
   if (reg && pw !== $('g-pw2').value) return $('g-msg').textContent = '两次密码不一样 The passwords do not match';
   $('g-go').disabled = busy = true; $('g-msg').textContent = '请等一下 Please wait…';
   try {
