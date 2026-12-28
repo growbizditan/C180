@@ -1,7 +1,7 @@
 // 英文对照：UI 是固定文字，NAME 是品项、类别、产地
 const EN={UI:{
 "C180 第六分行":"C180, 6th branch","生意与成本管理":"Business and cost management","正在读取资料……":"Loading your data…","鸳鸯火锅和配菜":"Hotpot with two soups and side dishes",
-"总览":"Overview","销售分析":"Sales analysis","菜价比较":"Supplier prices","订货":"Order","记账":"Records","周报 / 月报":"Reports","更多":"More","跟谁订":"Who to buy from","每样价钱":"All prices","主要页面":"Main pages","利润":"Profit",
+"总览":"Overview","销售分析":"Sales analysis","菜价比较":"Supplier prices","订货":"Order","周报 / 月报":"Reports","更多":"More","跟谁订":"Who to buy from","每样价钱":"All prices","主要页面":"Main pages","利润":"Profit",
 "同一样菜，单价差多少":"Same item, how far the unit price differs","同一样菜，最便宜和最贵的单价。红色是最便宜的选项。":"The cheapest and dearest unit price for the same item. Red is the cheapest option.","最近 14 天销售":"Sales, last 14 days","已扣掉代收的 SST。":"SST is taken out.",
 "看哪个时间":"Period","每个供应商取最新一张价单，换算成每 kg 或每个的价钱再比。最便宜的排最前。":"Uses each supplier's latest price list, converted to price per kg or per piece. Cheapest first.","找菜名":"Find an item","加入新价单":"Add price list","供应商":"Supplier","例如 DK":"e.g. DK","价单日期":"Price list date",
 "把 WhatsApp 的价单整段贴进来（菜、肉、饮料都可以）":"Paste the whole WhatsApp price list (vegetables, meat or drinks)","读取价单":"Read price list","关闭":"Close","价单记录":"Saved price lists",
