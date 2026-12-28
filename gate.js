@@ -38,7 +38,7 @@ function enter(u) {
   stop?.();
   stop = F.onSnapshot(F.doc(db, 'users', u.uid), s => {
     const m = s.data(); if (!m) return profile(u, u.email.split('@')[0]).catch(say);
-    if (moving) return; if (m.status === 'ok') { me = m; $('m-who').textContent = `${m.name} · 我的资料 My profile`; if (!opened) open(m).catch(x => { opened = false; show('wait'); $('g-wait-t').textContent = '资料读不到，请刷新再试 Could not load the data, please refresh'; console.error(x.code || x.message); }); return; }
+    if (moving) return; if (m.status === 'ok') { me = m; $('m-who').firstElementChild.textContent = m.name; if (!opened) open(m).catch(x => { opened = false; show('wait'); $('g-wait-t').textContent = '资料读不到，请刷新再试 Could not load the data, please refresh'; console.error(x.code || x.message); }); return; }
     if (opened) return location.reload();
     show('wait'); $('g-wait-t').textContent = m.status === 'off' ? '这个账号已停用，请联络管理员 This account is disabled, please contact the admin' : `${m.name}，你的申请已送出。管理员批准后，这一页会自动打开。 Your request is sent. This page opens once the admin approves it.`;
   }, say);
@@ -87,7 +87,7 @@ $('p-phoneF').onsubmit = async e => {
 function admin() {
   F.onSnapshot(F.collection(db, 'users'), s => {
     const o = { pending: 0, ok: 1, off: 2 }, all = s.docs.map(d => ({ id: d.id, ...d.data() })), L = all.filter(x => !all.some(y => y.from === x.id)).sort((a, b) => o[a.status] - o[b.status] || a.name.localeCompare(b.name)), n = L.filter(x => x.status === 'pending').length;
-    $('m-adm').textContent = '成员 Members' + (n ? ` (${n})` : '');
+    $('m-adm').lastElementChild.textContent = n ? `(${n})` : '';
     $('m-list').replaceChildren(...L.map(x => {
       const li = document.createElement('li'), t = document.createElement('div'), b = document.createElement('b'), i = document.createElement('span');
       b.textContent = x.name; i.textContent = `+${x.phone} · ${x.role === 'admin' ? '管理员 Admin' : { pending: '等批准 Waiting', ok: '可以看 Approved', off: '已停用 Disabled' }[x.status]}`; const was = x.from && all.find(y => y.id === x.from); if (was) i.textContent += ` · 旧号码 Old number +${was.phone}`; i.className = 'tag'; t.append(b, document.createElement('br'), i); li.append(t);

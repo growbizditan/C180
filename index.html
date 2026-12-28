@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>地摊火锅 C180 生意管理</title>
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#a3170c"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="地摊 C180">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1c0c0a);--ink:light-dark(#2a100c,#f8e9e4);--mut:light-dark(#76544d,#c9a59c);--line:light-dark(#ead9d5,#4a2a25);--soft:light-dark(#fbf0ed,#2b1411);--red:light-dark(#b01a0e,#ff8a78);--band:#a3170c;--btn:#b01a0e;--soup:#ffd23f;--ok:light-dark(#17693a,#7fd6a0)}
@@ -9,32 +9,34 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
 .in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
-header{background:var(--band);color:#fff}
-.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);max-width:1240px;margin:auto}
-.say{padding:26px max(16px,4vw) 28px}
-#lang{float:right;min-height:36px;padding:4px 14px;font-size:14px;background:#fff;color:#a3170c}.brand{font:400 30px/1.1 "Ma Shan Zheng","Noto Sans SC",cursive;margin:0}
-.brand small{font:500 14px "Noto Sans SC",sans-serif;margin-left:8px}
-h1{font-size:clamp(30px,4.4vw,46px);line-height:1.15;font-weight:900;margin:22px 0 10px;text-wrap:balance}
-.say p{margin:0;max-width:34em}
-.pot{min-height:230px;background:url(cover.jpg) 0 60%/auto 128%}
-nav{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav .in{display:flex;gap:4px;overflow-x:auto}
-nav a{flex:none;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:500;border-bottom:4px solid transparent}
-nav a[aria-current]{border-color:var(--btn);font-weight:700}
-main{padding-block:30px 70px}
+header{background:var(--band);color:#fff;position:sticky;top:0;z-index:5}
+.hd{display:flex;align-items:center;gap:12px;padding-block:10px}
+.home{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;flex:none}.home img{display:block;border-radius:4px}
+.brand{font:400 27px/1.1 "Ma Shan Zheng","Noto Sans SC",cursive;margin:0}.brand small{display:block;font:500 13px/1.4 "Noto Sans SC",sans-serif;margin-top:2px}
+#lang{flex:none;min-height:40px;padding:4px 14px;font-size:14px;background:#fff;color:#a3170c}
+nav{margin-inline-start:auto}nav .in{display:flex;padding:0}
+nav a,#more{display:flex;align-items:center;gap:6px;padding:10px 11px;color:#fff;background:none;text-decoration:none;font-size:15px;font-weight:500;line-height:1.25;border-radius:6px}
+nav a:hover{background:#ffffff1f}nav a[aria-current]{background:#fff;color:#a3170c;font-weight:700}nav svg{display:none}#more{display:none}
+.hero{background:var(--band);color:#fff;overflow:hidden}body:not([data-v=overview]) .hero{display:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;max-width:1240px;margin:auto}
+.say{padding:34px max(16px,4vw) 38px}h1{font-size:clamp(28px,4vw,44px);line-height:1.18;font-weight:900;margin:0 0 10px;text-wrap:balance}.say p{margin:0;max-width:34em}
+.pot{align-self:stretch;min-height:250px;background:url(cover.jpg) 0 60%/auto 128%}
+main{padding-block:28px 60px}
 section[hidden]{display:none}
-h2{font-size:26px;line-height:1.2;margin:0 0 6px}h3{font-size:19px;margin:34px 0 8px}
+h2{font-size:24px;line-height:1.25;margin:0 0 6px;scroll-margin-top:88px;text-wrap:balance}h3{font-size:19px;margin:34px 0 8px;scroll-margin-top:88px}
 .note{color:var(--mut);margin:0 0 16px;max-width:44em}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:0 0 30px}
-.figs b{display:block;font-size:clamp(23px,3vw,34px);line-height:1.2;font-weight:900;font-variant-numeric:tabular-nums}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 32px}.figs>div{background:var(--soft);border-radius:10px;padding:14px 16px}
+.figs b{display:block;font-size:clamp(19px,2.6vw,30px);line-height:1.2;font-weight:900;font-variant-numeric:tabular-nums}
 .figs span{color:var(--mut);font-size:14px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 44px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
 .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0}
-.bar i{display:block;height:20px;background:var(--btn);min-width:2px}.bar i.g{background:light-dark(#d9b9b2,#6b423b)}
+.bar i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--btn);min-width:2px}.bar i.g{background:light-dark(#d9b9b2,#6b423b)}
 .bar span{overflow-wrap:anywhere}.bar em{font-style:normal;font-variant-numeric:tabular-nums;font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-weight:500;color:var(--mut);font-size:14px}
 th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}.n{text-align:right;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
+.who{list-style:none;padding:0;margin:14px 0 18px}.who li{display:grid;grid-template-columns:19em minmax(0,1fr);gap:2px 20px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row.jump{margin-bottom:24px}.jump .q{font-weight:500}
 .best{color:var(--ok);font-weight:700}.tag{font-size:13px;color:var(--mut)}.upx{color:var(--red);font-weight:700}
 button,.b{font:700 16px "Noto Sans SC","PingFang SC",sans-serif;min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:var(--btn);color:#fff;cursor:pointer}
 button.q{background:var(--soft);color:var(--ink)}button.x{background:none;color:var(--red);padding:4px 8px;font-size:14px}
@@ -44,30 +46,57 @@ textarea{min-height:150px;line-height:1.5}
 :focus-visible{outline:3px solid var(--soup);outline-offset:2px;box-shadow:0 0 0 2px var(--btn)}
 label{display:block;font-size:14px;color:var(--mut)}
 .form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin-bottom:12px}.form .w{grid-column:span 2}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.row input,.row select{width:auto}
-.panel{background:var(--soft);padding:18px;border-radius:8px;margin:14px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.row input,.row select{width:auto}section>.row:first-child{margin-top:0}
+.panel{background:var(--soft);padding:18px;border-radius:10px;margin:14px 0}
 pre{white-space:pre-wrap;font:15px/1.6 "Noto Sans SC","PingFang SC",sans-serif;margin:0;overflow-wrap:anywhere}
 #status{background:var(--soup);color:#2a100c}#status:empty{display:none}#status p{margin:0;padding-block:8px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;display:flex;gap:12px;align-items:center;z-index:9;max-width:92vw}#toast[hidden]{display:none}#toast button{background:none;color:inherit;text-decoration:underline;padding:0;min-height:32px}
+.t{min-height:0;padding:0;background:none;color:inherit;font-size:inherit;text-align:start}
+@media(min-width:601px){.t{pointer-events:none}}
 details summary{cursor:pointer;font-weight:700;padding:10px 0}
 footer{background:var(--band);color:#fff;font-size:14px}footer .in{padding-block:22px}
-@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.pot{min-height:150px;background-size:max(760px,190%) auto;background-position:0 55%;order:-1}body:not([data-v=overview]) .pot{display:none}.figs,.form,.two{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:5.5em minmax(0,1fr) auto}}
+@media(max-width:1000px){
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}header{position:static}.hd{justify-content:space-between}
+nav{position:fixed;inset:auto 0 0;z-index:6;margin:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px #0000001f}
+nav .in{flex-wrap:wrap;max-width:640px;padding:4px 6px}
+nav a,#more{display:flex;flex:1 0 18%;flex-direction:column;justify-content:center;gap:3px;min-height:56px;padding:5px 2px;font-size:12px;font-weight:500;text-align:center;color:var(--mut)}
+nav svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a:hover{background:none}nav a[aria-current],#more.on{background:none;color:var(--red);font-weight:700}
+nav .sub{display:none;order:-1;flex-basis:30%;min-height:60px;background:var(--soft);margin:4px 3px 8px;color:var(--ink);font-size:14px}nav.open .sub{display:flex}nav .sub[aria-current]{background:var(--btn);color:#fff}
+#toast{bottom:calc(80px + env(safe-area-inset-bottom));width:max-content}h2,h3,#vsV{scroll-margin-top:16px!important}
+}
+@media(max-width:760px){
+.top{grid-template-columns:minmax(0,1fr)}.say{padding:14px 16px 18px}.pot{min-height:0;height:124px;background-size:186% auto;background-position:0 48%}
+main{padding-block:20px 40px}.figs{gap:10px;margin-bottom:28px}.figs>div{padding:12px}.figs span{font-size:13px;line-height:1.4;display:block}
+.figs,.form{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}h2{font-size:21px}h3{font-size:18px;margin-top:28px}.two h3{margin-top:0}
+.who li{grid-template-columns:minmax(0,1fr)}#q,#eq{width:100%}.jump{align-items:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.jump button{padding:8px 4px;font-size:15px}#addList{grid-column:1/-1}.panel{padding:14px}
+}
+@media(max-width:600px){
+.stack thead{display:none}.stack tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding-block:14px;border-bottom:1px solid var(--line)}
+.stack td{border:0;padding:0;text-align:start}.stack td::before{content:attr(data-l);display:block;color:var(--mut);font-size:13px}
+.stack td:first-child{grid-column:1/-1;font-size:17px}.stack td:first-child::before{content:none}.stack td:last-child:nth-child(even){grid-column:1/-1}.stack td:empty{display:none}
+.t{min-height:52px;display:flex;align-items:center;gap:8px;width:100%}.t::before{content:"";flex:none;width:7px;height:7px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(-45deg)}.open .t::before{transform:rotate(45deg)}.open .t{min-height:36px}
+.fold tbody:not(.open) tr{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.2fr);align-items:center;gap:0 10px;padding-block:0}.fold tbody:not(.open) :is(tr:not(:first-child),td:not(:first-child):not(.k)){display:none}
+.fold tbody:not(.open) td:first-child{grid-column:auto}.fold tbody:not(.open) .k{font-size:14px;padding-block:6px}.fold tbody:not(.open) .k::before{content:none}.fold tbody:not(.open) .k:last-child{grid-column:2/-1}.fold tbody:not(.open) .k:last-child,.fold tbody:not(.open) .k.n{text-align:end}
+.fold .open{background:var(--soft);display:block;padding-inline:12px;margin-inline:-12px;border-radius:10px}.fold .open tr:last-child{border:0}
+.bar{grid-template-columns:6em minmax(0,1fr) auto}
+}
 body.locked>:not(#gate){display:none!important}
-#gate{min-height:100svh;display:grid;place-items:center;padding:24px 20px;background:var(--band);color:#fff}#gate[hidden]{display:none}
-.g-in{width:100%;max-width:360px}.g-in>p{margin:0 0 20px}.g-in .brand{font-size:40px;margin:0 0 4px}
+#gate{min-height:100svh;display:grid;justify-items:center;align-items:start;padding:0 24px 32px;background:var(--band);color:#fff}#gate[hidden]{display:none}
+.g-in{width:100%;max-width:380px}.g-pot{aspect-ratio:2.15;margin-inline:-24px;background:url(cover.jpg) 0 45%/186% auto no-repeat}.g-in img{display:block;position:relative;margin:-50px auto 12px;border-radius:8px}.g-in>p{margin:0 0 20px;text-align:center}@media(min-width:700px){#gate{align-items:center}}
 #g-form>div{margin-bottom:14px}#g-form label{color:#fff;font-size:16px;margin-bottom:6px}#g-form input{background:#fff;color:#2a100c;border:0;min-height:48px}
 #g-go{width:100%;background:var(--soup);color:#2a100c;min-height:48px;margin-top:4px}#g-go:disabled{opacity:.7}
 .g-link{display:block;margin:12px 0 0;padding:8px 0;background:none;color:#fff;text-decoration:underline;font-weight:500}#g-msg{min-height:1.6em;margin-top:8px;font-weight:700}
 #gate :focus-visible,#m-bar :focus-visible{outline:3px solid var(--soup);outline-offset:3px}
-#m-bar{background:var(--soft);border-bottom:1px solid var(--line)}#m-bar[hidden]{display:none}#m-bar .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:6px}#m-bar #m-who{margin-inline-end:auto;font-weight:700;overflow-wrap:anywhere;text-align:start}#m-bar button{min-height:40px;padding:4px 14px;font-size:14px;background:var(--bg)}
+#m-bar{background:#7d1007;color:#fff}#m-bar[hidden]{display:none}#m-bar .in{display:flex;align-items:center;gap:4px}#m-bar button{min-height:44px;padding:4px 10px;font-size:14px;font-weight:500;background:none;color:#fff;white-space:nowrap}#m-who span{opacity:.85;text-decoration:underline;text-underline-offset:3px}#m-bar #m-who{margin-inline:-10px auto;white-space:normal;overflow-wrap:anywhere;text-align:start}#m-bar #m-out{margin-inline-end:-10px}
+:root[lang=en] #m-bar .z,:root:not([lang=en]) #m-bar .e{display:none}
 #m-dlg,#p-dlg{width:min(560px,calc(100vw - 24px));max-height:88svh;border:0;border-radius:10px;padding:22px;background:var(--bg);color:var(--ink)}#m-dlg::backdrop,#p-dlg::backdrop{background:#0009}
 #m-list{list-style:none;padding:0;margin:0}#m-list li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}#m-list li>div{margin-inline-end:auto;overflow-wrap:anywhere}
 #p-dlg form{display:grid;gap:8px;margin-bottom:20px}#p-dlg form button{justify-self:start;margin-top:4px}#p-dlg input{width:100%;min-height:44px}#p-msg{min-height:1.6em;font-weight:700}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body class="locked">
-<div id="gate"><div class="g-in"><p class="brand">地摊火锅</p><p>C180 管理页面 Management page</p>
+<div id="gate"><div class="g-in"><div class="g-pot"></div><img src="logo.svg" alt="地摊火锅 Ditan Hot Pot" width="112" height="112"><p>C180 管理页面 Management page</p>
 <form id="g-form" hidden>
 <div id="g-nameRow" hidden><label for="g-name">名字 Name</label><input id="g-name" maxlength="40" autocomplete="name"></div>
 <div><label for="g-phone">电话号码 Phone number</label><input id="g-phone" type="tel" inputmode="tel" autocomplete="username" placeholder="012-345 6789" required></div>
@@ -76,7 +105,7 @@ body.locked>:not(#gate){display:none!important}
 <button id="g-go">登录 Log in</button><button type="button" id="g-swap" class="g-link">第一次来？注册 Register</button></form>
 <div id="g-wait"><p id="g-wait-t">正在打开 Opening…</p><button type="button" id="g-out" class="g-link">登出 Log out</button></div>
 <div id="g-msg" role="alert"></div></div></div>
-<div id="m-bar" hidden><div class="in"><button id="m-who" class="q" aria-haspopup="dialog"></button><button id="m-adm" class="q" hidden>成员 Members</button><button id="m-out" class="q">登出 Log out</button></div></div>
+<div id="m-bar" hidden><div class="in"><button id="m-who" class="q" aria-haspopup="dialog"><b></b> <span class="z">我的资料</span> <span class="e">My profile</span></button><button id="m-adm" class="q" hidden><span class="z">成员</span> <span class="e">Members</span> <span></span></button><button id="m-out" class="q"><span class="z">登出</span> <span class="e">Log out</span></button></div></div>
 <dialog id="m-dlg" aria-labelledby="m-h"><h2 id="m-h">成员 Members</h2><p class="note">批准前，先确认号码是他本人。Check the number belongs to the person before approving.</p><ul id="m-list"></ul><h3>更新资料 Update data</h3><label for="m-file">CSV / JSON</label><input id="m-file" type="file" accept=".csv,.json"><p id="m-msg" role="status"></p><button id="m-x" class="q">关闭 Close</button></dialog>
 
 <dialog id="p-dlg" aria-labelledby="p-h"><h2 id="p-h">我的资料 My profile</h2>
@@ -85,22 +114,22 @@ body.locked>:not(#gate){display:none!important}
 <label for="p-phone">新号码 New number</label><input id="p-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="012-345 6789" required><label for="p-pw">现在的密码 Current password</label><input id="p-pw" type="password" autocomplete="current-password" required><button>换号码 Change number</button></form>
 <p id="p-msg" role="status"></p><button type="button" id="p-x" class="q">关闭 Close</button></dialog>
 
-<header><div class="top"><div class="say"><button id="lang" lang="en">English</button><p class="brand"><span id="bn">地摊火锅</span><small>C180 第六分行</small></p><h1 id="head">生意与成本管理</h1><p id="lead">正在读取资料……</p></div><div class="pot" role="img" aria-label="鸳鸯火锅和配菜"></div></div></header>
-<nav><div class="in"><a href="#overview">总览</a><a href="#pos">销售分析</a><a href="#profit">利润</a><a href="#prices">菜价比较</a><a href="#order">订货</a><a href="#entry">记账</a><a href="#report">周报 / 月报</a></div></nav>
+<header><div class="in hd"><a class="home" href="#overview"><img src="logo.svg" alt="" width="54" height="54"><p class="brand"><span id="bn">地摊火锅</span><small>C180 第六分行</small></p></a><nav id="nav" aria-label="主要页面"><div class="in"><a href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>总览</span></a><a href="#pos" class=sub><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><span>销售分析</span></a><a href="#profit" class=sub><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-6 4 3 7-8M15 6h5v5"/></svg><span>利润</span></a><a href="#prices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 20h12M4 7h16M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg><span>菜价比较</span></a><a href="#order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h3l2.4 10.5h9.4L20 8H7M10 20h.01M17 20h.01"/></svg><span>订货</span></a><a href="#entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.500 4.500l3 3L9 18zM13 20h7"/></svg><span>记账</span></a><a href="#report" class=sub><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><span>周报 / 月报</span></a><button id="more" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.500" d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>更多</span></button></div></nav><button id="lang" lang="en">English</button></div></header>
+<div class="hero"><div class="top"><div class="say"><h1 id="head">生意与成本管理</h1><p id="lead">正在读取资料……</p></div><div class="pot" role="img" aria-label="鸳鸯火锅和配菜"></div></div></div>
 <div id="status" role="status"></div>
 <main class="in">
-<section id="v-overview"><div class="figs" id="ofigs"></div><div class="two"><div><h2>同一样菜，单价差多少</h2><p class="note">同一样菜，最便宜和最贵的单价。红色是最便宜的选项。</p><div id="osave"></div></div><div><h2>最近 14 天销售</h2><p class="note">已扣掉代收的 SST。</p><div id="osales"></div></div></div></section>
+<section id="v-overview"><div class="figs" id="ofigs"></div><div class="two"><div><h2>最近 14 天销售</h2><p class="note">已扣掉代收的 SST。</p><div id="osales"></div></div><div><h2>同一样菜，单价差多少</h2><p class="note">同一样菜，最便宜和最贵的单价。红色是最便宜的选项。</p><div id="osave"></div></div></div></section>
 
 <section id="v-pos" hidden><div class="row"><label>看哪个时间<select id="posM" style="margin-left:10px"></select></label></div><div id="posV"></div></section>
 
 <section id="v-profit" hidden><div id="pfV"></div></section>
 
-<section id="v-prices" hidden><div id="vsV"></div><h2>菜价比较</h2><p class="note">每个供应商取最新一张价单，换算成每 kg 或每个的价钱再比。最便宜的排最前。</p>
-<div class="row"><input id="q" type="search" placeholder="找菜名" aria-label="找菜名"><button id="addList">加入新价单</button></div>
-<div class="panel" id="paste" hidden><div class="form"><label class="w">供应商<input id="pSup" list="sups" placeholder="例如 DK"></label><label class="w">价单日期<input id="pDate" type="date"></label></div>
+<section id="v-prices" hidden><div class="row jump"><button id="addList">加入新价单</button><button class="q" data-j="vsV">跟谁订</button><button class="q" data-j="jAll">每样价钱</button><button class="q" data-j="jOld">价单记录</button></div><div class="panel" id="paste" hidden><div class="form"><label class="w">供应商<input id="pSup" list="sups" placeholder="例如 DK"></label><label class="w">价单日期<input id="pDate" type="date"></label></div>
 <label>把 WhatsApp 的价单整段贴进来（菜、肉、饮料都可以）<textarea id="pText" placeholder="Bunga Kubis (10kg) 白菜花 Rm50.00"></textarea></label>
 <div class="row"><button id="pRead">读取价单</button><button class="q" id="pClose">关闭</button><span id="pMsg"></span></div><div id="pPrev"></div></div>
-<div id="cmp"></div><h3>价单记录</h3><div id="lists"></div></section>
+<div id="vsV" style="scroll-margin-top:88px"></div><h2 id="jAll">菜价比较</h2><p class="note">每个供应商取最新一张价单，换算成每 kg 或每个的价钱再比。最便宜的排最前。</p>
+<div class="row"><input id="q" type="search" placeholder="找菜名" aria-label="找菜名"></div>
+<div id="cmp"></div><h3 id="jOld">价单记录</h3><div id="lists"></div></section>
 
 <section id="v-order" hidden><h2>订货</h2><p class="note">填需要的数量，系统会算每个选项实付多少，包括整箱要买满和起订量，再选总价最低的。</p><div id="otab"></div><div id="osum"></div><h3>订单记录</h3><div id="orders"></div></section>
 
@@ -137,10 +166,10 @@ function overview(){
  if(m.sales){$('head').textContent=`${T(`这个月销售 ${rm(m.sales)}`,`Sales this month ${rm(m.sales)}`)}`;$('lead').textContent=`${T(`已记 ${m.days} 天销售，不含 SST。`,`${m.days} days recorded, SST not included. `)}`+(q3?T(`成本资料到 ${costTo}，这个月的利润要等月底工资和货款齐了才算。`,`Costs are in up to ${costTo}. This month's profit can be worked out once month-end wages and supplier bills are in.`):'')}
  else if(sv.length){$('head').textContent=`${T(`选对买法，${sv[0].item}单价低 ${Math.round(sv[0].save*100)}%`,`Buy ${N(sv[0].item)} the right way and pay ${Math.round(sv[0].save*100)}% less per unit`)}`;$('lead').textContent=`${T(`根据 `,`Based on the price lists from `)}${ls.map(l=>l.supplier+' '+l.date).join(T('、',', '))}${T(` 的价单。这个月还没有销售记录，所以还不能算利润。`,`. No sales recorded this month, so profit cannot be worked out yet.`)}`}
  else{$('head').textContent=T(`生意与成本管理`,`Business and cost management`);$('lead').textContent=T(`先加入一张价单，或记下今天的销售。`,`Start by adding a price list or today's sales.`)}
- $('ofigs').innerHTML=[[T(`本月销售`,`Sales this month`),m.sales?rm(m.sales):T(`未有`,`None yet`)],[T(`本月每人平均`,`Average per guest`),m.pax?rm(m.sales/m.pax):T(`未有`,`None yet`)],[T('最近三个月净利率（估算）','Net margin, last 3 months (estimate)'),q3?pc(q3.npP):T('未有','None yet')],[T(`价单里的品项`,`Items on price lists`),c.length+T(` 样`,` items`)]].map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('');
+ $('ofigs').innerHTML=[[T(`本月每天平均`,`Average per day this month`),m.sales?rm(m.sales/m.days):T(`未有`,`None yet`)],[T(`本月每人平均`,`Average per guest`),m.pax?rm(m.sales/m.pax):T(`未有`,`None yet`)],[T('最近三个月净利率（估算）','Net margin, last 3 months (estimate)'),q3?pc(q3.npP):T('未有','None yet')],[T(`价单里的品项`,`Items on price lists`),c.length+T(` 样`,` items`)]].map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('');
  $('osave').innerHTML=sv.slice(0,7).map(x=>{const w=x.worst.up$;return`<div style="margin-bottom:12px"><b>${esc(N(x.item))}</b> <span class="tag">${T(`低 ${Math.round(x.save*100)}%`,`${Math.round(x.save*100)}% lower`)}</span>${[x.best,x.worst].map((o,i)=>`<div class="bar"><span class="tag">${esc((x.suppliers>1?o.supplier+' ':'')+spec(o))}</span><i class="${i?'g':''}" style="width:${o.up$/w*100}%"></i><em>RM ${o.up$.toFixed(2)}/${ub(o.base)}</em></div>`).join('')}</div>`}).join('')||'<p class="note">'+T(`还没有可以比较的价单。到「菜价比较」加入一张。`,`Nothing to compare yet. Add a price list under Supplier prices.`)+'</p>';
  const ds=days().sort((a,b)=>a.date<b.date?1:-1).slice(0,14),t=L.net,mx=Math.max(1,...ds.map(t));
- $('osales').innerHTML=ds.length?ds.map(d=>`<div class="bar"><span class="tag">${esc(d.date)}</span><i style="width:${t(d)/mx*100}%"></i><em>${rm(t(d))}</em></div>`).join(''):'<p class="note">'+T(`还没有销售记录。到「记账」填今天的销售，或从 Google Sheets 一次贴进来，这里就会出现走势。`,`No sales yet. Enter today's sales under Records, or paste rows from Google Sheets.`)+'</p>';
+ $('osales').innerHTML=ds.length?ds.map(d=>`<div class="bar"><span class="tag">${esc(d.date.slice(5))} ${WD(L.toD(d.date).getDay())}</span><i style="width:${t(d)/mx*100}%"></i><em>${rm(t(d))}</em></div>`).join(''):'<p class="note">'+T(`还没有销售记录。到「记账」填今天的销售，或从 Google Sheets 一次贴进来，这里就会出现走势。`,`No sales yet. Enter today's sales under Records, or paste rows from Google Sheets.`)+'</p>';
 }
 const ML=m=>T(+m.slice(5)+' 月','Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m.slice(5)-1]),WD=w=>T('星期'+'日一二三四五六'[w],'Sun Mon Tue Wed Thu Fri Sat'.split(' ')[w]),qn=n=>Math.round(n).toLocaleString('en-MY'),rk=n=>'RM '+qn(n);
 const hbar=(a,mx)=>`<div class="bar" title="${esc(a[0]+' '+a[2])}"><span>${esc(a[0])}</span><i style="width:${Math.max(0,a[1]/mx*100)}%"></i><em>${a[2]}</em></div>`,hbars=l=>{const m=Math.max(1,...l.map(a=>a[1]));return l.map(a=>hbar(a,m)).join('')||'<p class="note">'+T(`没有记录。`,`No records.`)+'</p>'};
@@ -173,21 +202,22 @@ function profit(){
  <p class="note" style="margin-top:16px">${T('会计 P&L 是 2026 年 9 月 16 日那份。估算没有包括刷卡手续费、库存和公司税，也没有把付给海关的 SST 当成本。用同样方法算 1 到 8 月，净利率是 1.8%，比会计的 3.2% 低一些，所以估算只看方向。','The accountant P&L is the one dated 16 September 2026. The estimate leaves out card fees, stock on hand and company tax, and does not treat SST paid to Customs as a cost. The same method gives 1.8% for Jan to Aug against the accountant’s 3.2%, so read it as a direction, not an exact figure.')}</p>`;
 }
 const CF=()=>(S.cmp.rows||[]).map(r=>r.map(p=>esc(T(...p))));
+const tb=k=>`<button class="t" type="button" aria-expanded="false">${esc(N(k))}</button>`;
 function vs(){
  if(!S.buys.length){$('vsV').innerHTML='';return}
  const v=L.versus(S.lists,S.buys),nm=w=>v.filter(x=>x.who===w).map(x=>N(x.item)).join(T('、',', ')),sb=S.buys.filter(b=>b.from==='S'),dt=[...new Set(sb.map(b=>b.date))].sort(),sv=L.r2(v.reduce((s,x)=>s+x.saved,0)),rd=v.find(x=>x.item==='白萝卜'),p=S.cmp.parking||0;
  const who={S:`<span class="best">Selayang</span>`,DK:'<b>DK</b>',box:T('整箱 DK，少量 Selayang','Full box DK, small amounts Selayang'),sbox:x=>T(`一次要 ${x.even.toFixed(1)} ${ub(x.unit)} 以上去 Selayang，少过跟 DK`,`Selayang above ${x.even.toFixed(1)}${ub(x.unit)}, DK below that`),same:T('差不多','About the same'),day:T('看当天价','Check the day’s price')},m=n=>'RM '+n.toFixed(2),mu=(n,u)=>m(n)+'/'+ub(u).trim(),d5=s=>s.slice(5);
- const line=(k,t)=>nm(k)?`<li><b>${t}</b>${T('：',': ')}${esc(nm(k))}</li>`:'';
- $('vsV').innerHTML=`<h2>${T('跟 DK 订，还是去 Pasar Borong Selayang','Order from DK or buy at Pasar Borong Selayang')}</h2><ul>${line('S',T('去 Selayang','Buy at Selayang'))}${line('sbox',T('用得完一整箱才去 Selayang，少量跟 DK 订','Selayang if you will use a full box, DK for small amounts'))}${line('DK',T('跟 DK 订','Order from DK'))}${line('box',T('要买整箱才跟 DK 订，少量去 Selayang','DK only by the full box, small amounts at Selayang'))}${line('day',T('看当天价','Check the day’s price'))}${line('same',T('差不多，跟方便的订','About the same, use whichever is easier'))}</ul>
+ const line=(k,t)=>nm(k)?`<li><b>${t}</b><span>${esc(nm(k))}</span></li>`:'';
+ $('vsV').innerHTML=`<h2>${T('跟 DK 订，还是去 Pasar Borong Selayang','Order from DK or buy at Pasar Borong Selayang')}</h2><ul class="who">${line('S',T('去 Selayang','Buy at Selayang'))}${line('sbox',T('用得完一整箱才去 Selayang，少量跟 DK 订','Selayang if you will use a full box, DK for small amounts'))}${line('DK',T('跟 DK 订','Order from DK'))}${line('box',T('要买整箱才跟 DK 订，少量去 Selayang','DK only by the full box, small amounts at Selayang'))}${line('day',T('看当天价','Check the day’s price'))}${line('same',T('差不多，跟方便的订','About the same, use whichever is easier'))}</ul>
  <p class="note">${T(`${dt[0]} 到 ${dt.at(-1)} 去了 ${dt.length} 次。同样的货按 DK 最近的价钱算，Selayang 总共少付约 ${m(sv)}，其中白萝卜 ${m(rd.saved)}。停车费共 ${m(p)}，油钱和时间还没有算。DK 只有整箱价的西兰花、金针菇和油麦没有算进去。`,`${dt.length} trips from ${dt[0]} to ${dt.at(-1)}. Against DK's latest prices, the same goods cost about ${m(sv)} less at Selayang, ${m(rd.saved)} of it on white radish. Parking came to ${m(p)}. Petrol and time are not counted. Broccoli, enoki and yau mak, which DK prices only by the box, are left out.`)}</p>
- <table class="stack"><thead><tr><th>${T('品项','Item')}</th><th class="n">${'DK'}</th><th class="n">${'Selayang'}</th><th class="n">${T('Selayang 平均','Selayang average')}</th><th class="n">${T('Selayang 比 DK','Selayang vs DK')}</th><th>${T('跟谁订','Buy from')}</th></tr></thead><tbody>${v.map(x=>`<tr><td><b>${esc(N(x.item))}</b></td><td class="n">${mu(x.dk,x.unit)}<br><span class="tag">${d5(x.dkAt)}${x.box?T(`，整箱 ${x.box}${ub(x.unit)}`,`, box of ${x.box}${ub(x.unit)}`):''}${x.bulk?T(`，整箱 ${m(L.unitPrice(x.bulk))}`,`, ${m(L.unitPrice(x.bulk))} by the box`):''}</span></td><td class="n">${mu(x.sel,x.unit)}<br><span class="tag">${d5(x.selAt)}${x.stall?T('，',', ')+esc(x.stall):''}${x.pack?T(`，${m(x.sel*x.pack)} 有 ${x.pack}${ub(x.unit)}`,`, ${m(x.sel*x.pack)} for ${x.pack}${ub(x.unit)}`):''}</span></td><td class="n">${mu(x.avg,x.unit)}</td><td class="n">${Math.abs(x.gap)<.005?T('一样','Same'):x.gap>0?T(`便宜 ${pc(x.gap)}`,`${pc(x.gap)} less`):T(`贵 ${pc(-x.gap)}`,`${pc(-x.gap)} more`)}</td><td>${x.who==='sbox'?who.sbox(x):who[x.who]}</td></tr>`).join('')}</tbody></table>
+ <table class="stack fold"><thead><tr><th>${T('品项','Item')}</th><th class="n">${'DK'}</th><th class="n">${'Selayang'}</th><th class="n">${T('Selayang 平均','Selayang average')}</th><th class="n">${T('Selayang 比 DK','Selayang vs DK')}</th><th>${T('跟谁订','Buy from')}</th></tr></thead>${v.map(x=>`<tbody><tr><td>${tb(x.item)}</td><td class="n">${mu(x.dk,x.unit)}<br><span class="tag">${d5(x.dkAt)}${x.box?T(`，整箱 ${x.box}${ub(x.unit)}`,`, box of ${x.box}${ub(x.unit)}`):''}${x.bulk?T(`，整箱 ${m(L.unitPrice(x.bulk))}`,`, ${m(L.unitPrice(x.bulk))} by the box`):''}</span></td><td class="n">${mu(x.sel,x.unit)}<br><span class="tag">${d5(x.selAt)}${x.stall?T('，',', ')+esc(x.stall):''}${x.pack?T(`，${m(x.sel*x.pack)} 有 ${x.pack}${ub(x.unit)}`,`, ${m(x.sel*x.pack)} for ${x.pack}${ub(x.unit)}`):''}</span></td><td class="n">${mu(x.avg,x.unit)}</td><td class="n">${Math.abs(x.gap)<.005?T('一样','Same'):x.gap>0?T(`便宜 ${pc(x.gap)}`,`${pc(x.gap)} less`):T(`贵 ${pc(-x.gap)}`,`${pc(-x.gap)} more`)}</td><td class="k">${x.who==='sbox'?who.sbox(x):who[x.who]}</td></tr></tbody>`).join('')}</table>
  <p class="note" style="margin-top:14px">${T('DK 是扣掉折扣后的实付价，或最新价单的价钱。日期是那个价钱的日子，DK 有些是 11 月 29 日到 12 月 6 日的，下单前先问今天的价。','DK prices are what was paid after discounts, or the latest price list. The date shows when each price was seen. Some DK prices are from 29 November to 6 December, so ask for today’s price before ordering.')}</p>
  <h3>${T('这些要看分量或产地，才能比较','These depend on weight or origin')}</h3><table class="stack"><thead><tr><th>${T('品项','Item')}</th><th>DK</th><th>Selayang</th><th>${T('怎样判断','How to decide')}</th></tr></thead><tbody>${CF().map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table>`;
 }
 function prices(){
  vs();
  const q=$('q').value.trim().toLowerCase(),c=L.compare(lists()).filter(x=>!q||(x.item+N(x.item)+x.opts.map(o=>o.raw).join()).toLowerCase().includes(q));
- $('cmp').innerHTML=c.length?`<table class="stack"><thead><tr><th>${T(`品项`,`Item`)}</th><th>${T(`供应商`,`Supplier`)}</th><th>${T(`规格`,`Pack`)}</th><th class="n">${T(`价钱`,`Price`)}</th><th class="n">${T(`单价`,`Unit price`)}</th><th class="n">${T(`比上次`,`Since last list`)}</th></tr></thead><tbody>${c.map(x=>x.opts.map((o,i)=>`<tr><td>${i?'':'<b>'+esc(N(x.item))+'</b>'}</td><td>${esc(o.supplier)}</td><td>${esc(spec(o))}<br><span class="tag">${esc(o.raw)}</span></td><td class="n">${rm(o.price)}</td><td class="n ${x.save&&o===x.best?'best':''}">${o.up$==null?T(`不能比较`,`Cannot compare`):'RM '+o.up$.toFixed(2)+'/'+ub(o.base)+(x.save&&o===x.best?T(` 最低`,` lowest`):'')}</td><td class="n">${o.diff==null?(o.up?'<span class="upx">'+T(`供应商标示起价`,`Supplier marked it up`)+'</span>':T(`未有`,`None yet`)):o.diff>0?`<span class="upx">${T(`起 ${o.diff.toFixed(2)}`,`Up ${o.diff.toFixed(2)}`)}</span>`:o.diff<0?`<span class="best">${T(`跌 ${(-o.diff).toFixed(2)}`,`Down ${(-o.diff).toFixed(2)}`)}</span>`:T(`没变`,`No change`)}</td></tr>`).join('')).join('')}</tbody></table>`:`<p class="note">${q?T(`找不到这个品项。`,`No such item found.`):T(`还没有价单。`,`No price lists yet.`)}</p>`;
+ $('cmp').innerHTML=c.length?`<table class="stack fold"><thead><tr><th>${T(`品项`,`Item`)}</th><th>${T(`供应商`,`Supplier`)}</th><th>${T(`规格`,`Pack`)}</th><th class="n">${T(`价钱`,`Price`)}</th><th class="n">${T(`单价`,`Unit price`)}</th><th class="n">${T(`比上次`,`Since last list`)}</th></tr></thead>${c.map(x=>'<tbody>'+x.opts.map((o,i)=>`<tr><td>${i?'':tb(x.item)}</td><td class="k">${esc(o.supplier)}</td><td>${esc(spec(o))}<br><span class="tag">${esc(o.raw)}</span></td><td class="n">${rm(o.price)}</td><td class="n k ${x.save&&o===x.best?'best':''}">${o.up$==null?T(`不能比较`,`Cannot compare`):'RM '+o.up$.toFixed(2)+'/'+ub(o.base)+(x.save&&o===x.best?T(` 最低`,` lowest`):'')}</td><td class="n">${o.diff==null?(o.up?'<span class="upx">'+T(`供应商标示起价`,`Supplier marked it up`)+'</span>':T(`未有`,`None yet`)):o.diff>0?`<span class="upx">${T(`起 ${o.diff.toFixed(2)}`,`Up ${o.diff.toFixed(2)}`)}</span>`:o.diff<0?`<span class="best">${T(`跌 ${(-o.diff).toFixed(2)}`,`Down ${(-o.diff).toFixed(2)}`)}</span>`:T(`没变`,`No change`)}</td></tr>`).join('')+'</tbody>').join('')}</table>`:`<p class="note">${q?T(`找不到这个品项。`,`No such item found.`):T(`还没有价单。`,`No price lists yet.`)}</p>`;
  $('lists').innerHTML=S.lists.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,40).map(l=>`<div class="row"><b>${esc(l.supplier)}</b> ${esc(l.date)} <span class="tag">${T(`${l.rows.length} 行`,`${l.rows.length} lines`)}${l.note?T(`，`,`, `)+esc(l.note):''}</span><button class="x" data-ed="${esc(l.id)}">${T(`修改`,`Edit`)}</button><button class="x" data-dl="${esc(l.id)}">${T(`删除`,`Delete`)}</button></div>`).join('');
 }
 function preview(){
@@ -211,7 +241,7 @@ function entry(){
  const q=$('eq').value.trim().toLowerCase(),t=d=>L.PAY.reduce((s,p)=>s+(+d[p]||0),0);
  $('posTo').textContent=S.pos.length?`${T(`FeedMe 的销售已经放到 ${S.pos.at(-1).date}，之后的日子才需要填。`,`FeedMe sales are already in up to ${S.pos.at(-1).date}. Only later days need entering. `)}`:'';
  const r=[...days().map(d=>({c:d.id?'days':'pos',r:d,k:T(d.id?'销售':'FeedMe 销售',d.id?'Sales':'FeedMe sales'),d:L.PAY.filter(p=>+d[p]).map(p=>N(P[p])+' '+rm(+d[p])).join(T('，',', '))+(d.pax?`${T(`，${d.pax} 人`,`, ${d.pax} guests`)}`:''),a:t(d)})),...exps().map(e=>({c:e.id?'expenses':'drv',r:e,k:e.cat,d:[e.supplier,N(e.desc),N(e.method),e.ref,e.id?'':T('付款单 / Petty Cash','Payment list / Petty Cash')].filter(Boolean).join(T(`，`,`, `)),a:-e.amount}))].filter(z=>!q||(z.k+N(z.k)+z.d+z.r.date).toLowerCase().includes(q)).sort((a,b)=>a.r.date<b.r.date?1:-1);
- $('recent').innerHTML=r.length?`<table class="stack"><thead><tr><th>${T(`日期`,`Date`)}</th><th>${T(`类别`,`Category`)}</th><th>${T(`内容`,`Details`)}</th><th class="n">${T(`金额`,`Amount`)}</th><th></th></tr></thead><tbody>${r.slice(0,80).map(z=>`<tr><td>${esc(z.r.date)}</td><td>${esc(N(z.k))}</td><td>${esc(z.d)}</td><td class="n">${rm(z.a)}</td><td>${z.c==='drv'?'':`<button class="x" data-re="${z.c}/${esc(z.r.id||z.r.date)}">${T(`修改`,`Edit`)}</button>`}${z.c==='pos'||z.c==='drv'?'':`<button class="x" data-rx="${z.c}/${esc(z.r.id)}">${T(`删除`,`Delete`)}</button>`}</td></tr>`).join('')}</tbody></table>${r.length>80?`<p class="note">${T(`显示最新 80 笔，共 ${r.length} 笔。用搜寻找更早的。`,`Showing the latest 80 of ${r.length}. Search to find older ones.`)}</p>`:''}`:'<p class="note">'+T(`还没有记录。`,`No records yet.`)+'</p>';
+ $('recent').innerHTML=r.length?`<table class="stack"><thead><tr><th>${T(`日期`,`Date`)}</th><th>${T(`类别`,`Category`)}</th><th>${T(`内容`,`Details`)}</th><th class="n">${T(`金额`,`Amount`)}</th><th></th></tr></thead><tbody>${r.slice(0,recN).map(z=>`<tr><td>${esc(z.r.date)}</td><td>${esc(N(z.k))}</td><td>${esc(z.d)}</td><td class="n">${rm(z.a)}</td><td>${z.c==='drv'?'':`<button class="x" data-re="${z.c}/${esc(z.r.id||z.r.date)}">${T(`修改`,`Edit`)}</button>`}${z.c==='pos'||z.c==='drv'?'':`<button class="x" data-rx="${z.c}/${esc(z.r.id)}">${T(`删除`,`Delete`)}</button>`}</td></tr>`).join('')}</tbody></table>${r.length>recN?`<div class="row"><button class="q" id="recMore">${T('显示更多','Show more')}</button><span class="tag">${T(`显示最新 ${recN} 笔，共 ${r.length} 笔。`,`Showing the latest ${recN} of ${r.length}.`)}</span></div>`:''}`:'<p class="note">'+T(`还没有记录。`,`No records yet.`)+'</p>';
  $('sups').innerHTML=[...new Set([...S.lists.map(l=>l.supplier),...exps().map(e=>e.supplier)])].filter(Boolean).map(s=>`<option value="${esc(s)}">`).join('');
 }
 const cur=()=>[L.report(days(),exps(),L.range(kind,today(),shift)),L.report(days(),exps(),L.range(kind,today(),shift-1))],cok=r=>kind==='week'?r.nExp&&(r.b<=buyTo||own(r,'食材')):r.nExp&&(r.b<=costTo||own(r,'工资')),mst=r=>{const s=kind==='month'&&S.items.length?L.stats(S.pos,S.items,r.a.slice(0,7)):null;return s&&s.plates?s:null};
@@ -227,10 +257,11 @@ function rep(){
 const repText=()=>{const[r]=cur(),s=mst(r),h=`${T(`地摊火锅 C180 `,`Ditan Hot Pot C180 `)}${kind==='week'?T(`周报`,`Weekly report`):T(`月报`,`Monthly report`)}${T(`\n${r.a} 到 ${r.b}（已记 ${r.days}/${r.span} 天）\n\n销售（不含 SST）：${rm(r.sales)}`,`\n${r.a} to ${r.b} (${r.days}/${r.span} days recorded)\n\nSales (excl. SST): ${rm(r.sales)}`)}${r.pax?`${T(`\n人数：${r.pax}，每人平均 ${rm(r.sales/r.pax)}`,`\nGuests: ${r.pax}, ${rm(r.sales/r.pax)} each on average`)}`:''}\n`+(s?T(`\n价位：\n`,`\nPlate prices:\n`)+s.tiers.map(t=>`${N(t.k)}${T(`：${qn(t.qty)} 盘，${rm(t.gross)}`,`: ${qn(t.qty)} plates, ${rm(t.gross)}`)}`).join('\n')+'\n':'');if(r.nExp&&(!cok(r)||kind==='week'))return h+T(`\n食材和饮料：${rm(r.cogs)}\n净利：成本资料未齐，看整月的月报。`,`\nIngredients and drinks: ${rm(r.cogs)}\nNet profit: costs are not complete, see a finished month.`);if(!r.nExp)return h+T(`\n还没有开销记录，不能算利润。`,`\nNo expenses recorded, so profit cannot be worked out.`);return h+`${T(`\n食材和饮料：${rm(r.cogs)}（${pc(r.cogsP)}）\n毛利：${rm(r.gp)}（${pc(r.gpP)}）\n其他开销：${rm(r.opex)}\n净利：${rm(r.np)}（${pc(r.npP)}）\n\n开销类别：\n`,`\nIngredients and drinks: ${rm(r.cogs)} (${pc(r.cogsP)})\nGross profit: ${rm(r.gp)} (${pc(r.gpP)})\nOther expenses: ${rm(r.opex)}\nNet profit: ${rm(r.np)} (${pc(r.npP)})\n\nExpenses by category:\n`)}`+(Object.entries(r.cat).map(([k,v])=>`${N(k)} ${rm(v)}`).join('\n')||T(`没有记录`,`No records`))};
 const R={overview,pos,profit,prices,order,entry,report:rep};
 function draw(){overview();if(view!=='overview')R[view]()}
-function go(){const h=location.hash.slice(1);view=R[h]?h:'overview';for(const k in R)$('v-'+k).hidden=k!==view;document.body.dataset.v=view;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));draw()}
+function go(){const h=location.hash.slice(1);view=R[h]?h:'overview';for(const k in R)$('v-'+k).hidden=k!==view;document.body.dataset.v=view;menu(false);$('more').classList.toggle('on',['pos','profit','report'].includes(view));document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));draw()}
+const menu=o=>{$('nav').classList.toggle('open',o);$('more').ariaExpanded=o};$('more').onclick=()=>menu(!$('nav').classList.contains('open'));document.addEventListener('click',e=>{if(!e.target.closest('nav')||e.target.closest('nav a'))menu(false);const j=e.target.closest('[data-j]');if(j)$(j.dataset.j).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){menu(false);$('more').focus()}});
 const copy=t=>navigator.clipboard.writeText(t).then(()=>toast(T(`已复制`,`Copied`)),()=>toast(T(`这里不能复制，请直接选取文字`,`Copying is not possible here, please select the text`)));
 const val=i=>$(i).value.trim(),n=i=>+(val(i).replace(/rm|,|\s/gi,''))||0,badNum=a=>a.find(i=>val(i)&&isNaN(+val(i).replace(/rm|,|\s/gi,'')));
-let editE=null,recv=null;
+let editE=null,recv=null,recN=20;
 $('q').oninput=prices;$('posM').onchange=e=>{posM=e.target.value;pos();snap()};$('eq').oninput=entry;$('iKind').onchange=()=>{imp=null;$('iSave').hidden=true;entry()};
 $('addList').onclick=()=>{$('paste').hidden=false;$('pDate').value||=today();$('pText').focus()};$('pClose').onclick=()=>$('paste').hidden=true;
 $('pRead').onclick=()=>{prev=L.parseList($('pText').value);$('pMsg').textContent=prev.length?'':T(`没有找到含 RM 价钱的行`,`No lines with an RM price were found`);if(!prev.length)prev=null;preview()};
@@ -245,6 +276,8 @@ $('iSave').onclick=async()=>{const{k,good}=imp,seen={};$('iSave').disabled=true;
 $('rWeek').onclick=()=>{kind='week';shift=0;rep()};$('rMonth').onclick=()=>{kind='month';shift=0;rep()};$('rPrev').onclick=()=>{shift--;rep()};$('rNext').onclick=()=>{shift++;rep()};$('rCopy').onclick=()=>copy(repText());
 document.addEventListener('input',e=>{const k=e.target.dataset?.n;if(k){need[k]=e.target.value;const z=cartOf().find(z=>z.k===k);e.target.closest('tr').lastElementChild.innerHTML=pick(z.b);sum()}snap()});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(b.className==='t'){b.ariaExpanded=b.closest('tbody').classList.toggle('open');return}
+ if(b.id==='recMore'){recN+=60;return entry()}
  if(b.id==='pSave'){const s=val('pSup'),d=val('pDate');if(!s||!d)return toast(T(`请填供应商和日期`,`Enter a supplier and a date`));const rows=prev.filter(r=>r.item&&r.price>0).map(r=>({...r,item:r.item.trim()}));const id=d+'_'+L.hash(s.toLowerCase());const old=S.lists.find(l=>l.id===id);
   if(await write(()=>db.doc('pricelists/'+id).set({supplier:s,date:d,rows}),`${T(`已保存 ${s} 的价单`,`Price list from ${s} saved`)}`,old&&(()=>write(()=>db.doc('pricelists/'+id).set(strip(old)),T(`已恢复`,`Restored`))))){prev=null;$('pText').value='';$('paste').hidden=true;preview()}}
  else if(D.pd){prev.splice(+D.pd,1);preview()}
